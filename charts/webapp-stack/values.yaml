@@ -1,0 +1,23 @@
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task5
+  readinessPath: /ready
+  pdb:
+    minAvailable: 1
+write:
+  replicaCount: 1
+  image:
+    repository: webapp-mysql
+    tag: task3
+read:
+  replicaCount: 2
+  image:
+    repository: webapp-mysql
+    tag: task3
+storage:
+  node: node-02
+  pvSize: 2Gi
+  pvcSize: 2Gi
+ingressClass: nginx
